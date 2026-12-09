@@ -95,7 +95,7 @@ jobs:
           echo config-file=$configfile >> $GITHUB_OUTPUT
 
       - name: Build firmware
-        uses: esphome/build-action@v7
+        uses: esphome/build-action@v8
         id: esphome-build
         with:
           yaml-file: svitlobot_debug/${{ steps.prepare.outputs.config-file }}
@@ -203,7 +203,7 @@ jobs:
           echo config-file=$configfile >> $GITHUB_OUTPUT
 
       - name: Build firmware
-        uses: esphome/build-action@v7
+        uses: esphome/build-action@v8
         id: esphome-build
         with:
           yaml-file: svitlobot_dev/${{ steps.prepare.outputs.config-file }}
