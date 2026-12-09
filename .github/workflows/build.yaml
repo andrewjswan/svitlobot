@@ -77,7 +77,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v7
       - name: Build firmware
-        uses: esphome/build-action@v7
+        uses: esphome/build-action@v8
         id: esphome-build
         with:
           yaml-file: svitlobot/${{ matrix.config-file }}
