@@ -38,19 +38,182 @@ description: SvitloBot просте та зручне рішення для ін
 * **Статус "Є світло":** Коли в мережі з'являється напруга, контролер вмикається, підключається до Wi-Fi та надсилає сигнал про те, що він "в мережі". Ви отримуєте повідомлення **"Світло є!"**.
 * **Статус "Немає світла":** Як тільки живлення зникає, пристрій миттєво вимикається. Система фіксує припинення передачі сигналу та сповіщає про відсутність електрики. Ви отримуєте повідомлення **"Світло зникло"**
 
-#### Схематичне зображення обох варіантів
+#### Схематичне зображення роботи
 
-[![svitlobot_badge](https://img.shields.io/badge/Svitlo-Bot-green.svg)](https://github.com/andrewjswan/svitlobot)
-[![svitlobot_badge](https://img.shields.io/badge/Heart-Beat-green.svg)]()
-[![svitlobot_badge](https://img.shields.io/badge/Світло-Бот-orange.svg)](https://svitlobot.in.ua/)
-[![svitlobot_badge](https://img.shields.io/badge/-Telegram-blue.svg)]()
-[![svitlobot_badge](https://img.shields.io/badge/Світло-Є-green.svg)](https://svitlobot.in.ua/)
-
-[![svitlobot_badge](https://img.shields.io/badge/Svitlo-Bot-black.svg)](https://github.com/andrewjswan/svitlobot)
-[![svitlobot_badge](https://img.shields.io/badge/Heart-Beat-red.svg)]()
-[![svitlobot_badge](https://img.shields.io/badge/Світло-Бот-orange.svg)](https://svitlobot.in.ua/)
-[![svitlobot_badge](https://img.shields.io/badge/-Telegram-blue.svg)]()
-[![svitlobot_badge](https://img.shields.io/badge/Світло-Зникло-red.svg)](https://svitlobot.in.ua/)
+<div style="max-width: 500px; margin: 1.5rem auto;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 310" width="100%" height="100%">
+  <defs>
+    <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+    <filter id="toast-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <style>
+    svg {
+      --bg-card: #ffffff;
+      --bg-toast: #ffffff;
+      --border-toast-off: #fecaca;
+      --border-toast-on: #bbf7d0;
+      --bg-badge: #fef3c7;
+      --text-badge: #d97706;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --wire-color: #cbd5e1;
+      --plug-color: #475569;
+      --plug-off: #94a3b8;
+      --monitor-screen: #e0f2fe;
+      --channel-link: #0284c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg-card: #1e2129;
+        --bg-toast: #252932;
+        --border-toast-off: #7f1d1d;
+        --border-toast-on: #14532d;
+        --bg-badge: rgba(245, 158, 11, 0.15);
+        --text-badge: #fbbf24;
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --wire-color: #334155;
+        --plug-color: #cbd5e1;
+        --plug-off: #475569;
+        --monitor-screen: #0c4a6e;
+        --channel-link: #38bdf8;
+      }
+    }
+    [data-md-color-scheme="slate"] svg {
+      --bg-card: #1e2129;
+      --bg-toast: #252932;
+      --border-toast-off: #7f1d1d;
+      --border-toast-on: #14532d;
+      --bg-badge: rgba(245, 158, 11, 0.15);
+      --text-badge: #fbbf24;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --wire-color: #334155;
+      --plug-color: #cbd5e1;
+      --plug-off: #475569;
+      --monitor-screen: #0c4a6e;
+      --channel-link: #38bdf8;
+    }
+    .font-main { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .badge-bg { fill: var(--bg-badge); stroke: #f59e0b; stroke-width: 1.5; }
+    .badge-text { fill: var(--text-badge); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; }
+    .card-bg { fill: var(--bg-card); stroke: #f59e0b; stroke-width: 2; }
+    .toast-bg-off { fill: var(--bg-toast); stroke: var(--border-toast-off); stroke-width: 1.5; }
+    .toast-bg-on { fill: var(--bg-toast); stroke: var(--border-toast-on); stroke-width: 1.5; }
+    .title { fill: var(--text-primary); font-size: 14px; font-weight: 700; }
+    .subtitle { fill: var(--text-secondary); font-size: 12px; }
+    .footer-text { fill: var(--text-secondary); font-size: 13px; }
+    .wire { stroke: var(--wire-color); stroke-width: 2; stroke-dasharray: 5 5; fill: none; }
+    .plug-active { fill: var(--plug-color); }
+    .plug-line-active { stroke: var(--plug-color); }
+    .plug-inactive { fill: var(--plug-off); }
+    .plug-line-inactive { stroke: var(--wire-color); }
+    .monitor-bg { fill: var(--monitor-screen); }
+    .link-text { fill: var(--channel-link); }
+    @keyframes power-on-anim {
+      0%, 20% { opacity: 1; }
+      22%, 56% { opacity: 0; }
+      58%, 100% { opacity: 1; }
+    }
+    @keyframes power-off-anim {
+      0%, 20% { opacity: 0; transform: scale(0.8); }
+      22%, 56% { opacity: 1; transform: scale(1); }
+      58%, 100% { opacity: 0; transform: scale(0.8); }
+    }
+    @keyframes packet-move {
+      0% { transform: translateX(0px); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(132px); opacity: 0; }
+    }
+    @keyframes packets-visibility {
+      0%, 20% { opacity: 1; }
+      21%, 57% { opacity: 0; }
+      59%, 100% { opacity: 1; }
+    }
+    @keyframes toast-off-anim {
+      0%, 30% { opacity: 0; transform: translateY(18px); }
+      34%, 51% { opacity: 1; transform: translateY(0px); }
+      55%, 100% { opacity: 0; transform: translateY(10px); }
+    }
+    @keyframes toast-on-anim {
+      0%, 65% { opacity: 0; transform: translateY(18px); }
+      69%, 89% { opacity: 1; transform: translateY(0px); }
+      94%, 100% { opacity: 0; transform: translateY(10px); }
+    }
+    .state-on { animation: power-on-anim 14s infinite ease-in-out; }
+    .state-off {
+      animation: power-off-anim 14s infinite ease-in-out;
+      transform-origin: 105px 62px;
+    }
+    .packets-group { animation: packets-visibility 14s infinite linear; }
+    .packet-1 { animation: packet-move 1.8s infinite linear; }
+    .packet-2 { animation: packet-move 1.8s infinite linear; animation-delay: 0.9s; }
+    .toast-off { animation: toast-off-anim 14s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+    .toast-on { animation: toast-on-anim 14s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+  </style>
+  <g transform="translate(165, 12)">
+    <rect class="badge-bg" width="130" height="24" rx="12"/>
+    <text class="font-main badge-text" x="65" y="16" text-anchor="middle">HEARTBEAT MODE</text>
+  </g>
+  <g class="state-on" transform="translate(93, 46)">
+    <path d="M12 2L7 10h4v6l5-8h-4V2z" fill="#f59e0b"/>
+    <rect class="plug-active" x="8" y="18" width="8" height="6" rx="1.5"/>
+    <line class="plug-line-active" x1="12" y1="24" x2="12" y2="32" stroke-width="2"/>
+  </g>
+  <g class="state-off" transform="translate(93, 46)">
+    <path d="M7 4l10 10M17 4L7 14" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+    <rect class="plug-inactive" x="8" y="18" width="8" height="6" rx="1.5"/>
+    <line class="plug-line-inactive" x1="12" y1="24" x2="12" y2="32" stroke-width="2"/>
+  </g>
+  <line class="wire" x1="165" y1="139" x2="295" y2="139"/>
+  <g class="packets-group">
+    <circle class="packet-1" cx="164" cy="139" r="4.5" fill="#f59e0b"/>
+    <circle class="packet-2" cx="164" cy="139" r="4.5" fill="#f59e0b"/>
+  </g>
+  <g transform="translate(45, 78)" filter="url(#card-shadow)">
+    <rect class="card-bg" width="120" height="122" rx="14"/>
+    <g transform="translate(42, 18)">
+      <rect x="6" y="6" width="24" height="24" rx="4" fill="#334155"/>
+      <rect x="11" y="11" width="14" height="14" rx="2" fill="#f59e0b"/>
+      <path d="M12 2v4M18 2v4M24 2v4M12 30v4M18 30v4M24 30v4M2 12h4M2 18h4M2 24h4M30 12h4M30 18h4M30 24h4" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <text class="font-main title" x="60" y="76" text-anchor="middle">Плата ESP</text>
+    <text class="font-main subtitle" x="60" y="96" text-anchor="middle">надсилає пінг</text>
+  </g>
+  <g transform="translate(295, 78)" filter="url(#card-shadow)">
+    <rect class="card-bg" width="120" height="122" rx="14"/>
+    <g transform="translate(42, 18)">
+      <rect class="monitor-bg" x="4" y="5" width="28" height="20" rx="3" stroke="#0284c7" stroke-width="2"/>
+      <line x1="12" y1="30" x2="24" y2="30" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="18" y1="25" x2="18" y2="30" stroke="#64748b" stroke-width="2.5"/>
+    </g>
+    <text class="font-main title" x="60" y="76" text-anchor="middle">Сервер</text>
+    <text class="font-main subtitle" x="60" y="96" text-anchor="middle">отримує сигнал</text>
+  </g>
+  <text class="font-main footer-text" x="230" y="288" text-anchor="middle">Пристрій пінгує сервер кожні 55 секунд</text>
+  <g class="toast-off" transform="translate(35, 192)" filter="url(#toast-shadow)">
+    <rect class="toast-bg-off" width="390" height="68" rx="12"/>
+    <circle cx="32" cy="34" r="14" fill="#ef4444"/>
+    <text class="font-main link-text" x="60" y="25" font-size="11.5" font-weight="600">@svitlobot_channel</text>
+    <text class="font-main subtitle" x="372" y="25" font-size="11" text-anchor="end">23:17</text>
+    <text class="font-main title" x="60" y="43" font-size="13.5">Дім — Немає світла</text>
+    <text class="font-main subtitle" x="60" y="59" font-size="11.5">Світло було: 3 год 42 хв</text>
+  </g>
+  <g class="toast-on" transform="translate(35, 192)" filter="url(#toast-shadow)">
+    <rect class="toast-bg-on" width="390" height="68" rx="12"/>
+    <circle cx="32" cy="34" r="14" fill="#22c55e"/>
+    <text class="font-main link-text" x="60" y="25" font-size="11.5" font-weight="600">@svitlobot_channel</text>
+    <text class="font-main subtitle" x="372" y="25" font-size="11" text-anchor="end">01:30</text>
+    <text class="font-main title" x="60" y="43" font-size="13.5">Дім — Світло з'явилося</text>
+    <text class="font-main subtitle" x="60" y="59" font-size="11.5">Світла не було: 2 год 13 хв</text>
+  </g>
+</svg>
+</div>
 
 ### Переваги перед смартфоном
 
