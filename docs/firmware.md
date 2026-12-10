@@ -22,8 +22,8 @@
         2. На деяких платах потрібно затиснути кнопку **BOOT** перед підключенням кабелю.
         3. Встановіть драйвери для USB-UART перетворювача (зазвичай це чіпи **CP2102** або **CH340 / CH343 / CH9102**):
             * **CP2102 (Silicon Labs):** [Windows та macOS](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers)
-            * **CH342, CH343, CH9102:** [Windows](https://www.wch.cn/downloads/CH343SER_ZIP.html) | [macOS](https://www.wch.cn/downloads/CH34XSER_MAC_ZIP.html) *(завантаження через синю кнопку з іконкою)*
-            * **CH340, CH341:** [Windows](https://www.wch.cn/downloads/CH341SER_ZIP.html) | [macOS](https://www.wch.cn/downloads/CH341SER_MAC_ZIP.html) *(завантаження через синю кнопку з іконкою)*
+            * **CH342, CH343, CH9102:** [Windows](https://www.wch.cn/downloads/CH343SER_ZIP.html) | [macOS](https://www.wch.cn/downloads/CH34XSER_MAC_ZIP.html) (завантаження через синю кнопку з іконкою)
+            * **CH340, CH341:** [Windows](https://www.wch.cn/downloads/CH341SER_ZIP.html) | [macOS](https://www.wch.cn/downloads/CH341SER_MAC_ZIP.html) (завантаження через синю кнопку з іконкою)
 
 !!! example "Варіанти прошивок"
 
