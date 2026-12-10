@@ -41,176 +41,120 @@ description: SvitloBot просте та зручне рішення для ін
 #### Схематичне зображення роботи
 
 <div style="max-width: 500px; margin: 1.5rem auto;">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 335" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 255" width="100%" height="100%">
   <defs>
-    <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.12"/>
+    <filter id="sh-c" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.12"/>
     </filter>
-    <filter id="toast-shadow" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.18"/>
+    <filter id="sh-t" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.18"/>
     </filter>
   </defs>
   <style>
     svg {
-      --bg-card: #ffffff;
-      --bg-toast: #ffffff;
-      --border-toast-off: #fecaca;
-      --border-toast-on: #bbf7d0;
-      --bg-badge: #fef3c7;
-      --text-badge: #d97706;
-      --text-primary: #1e293b;
-      --text-secondary: #64748b;
-      --wire-color: #cbd5e1;
-      --plug-color: #475569;
-      --plug-off: #94a3b8;
-      --monitor-screen: #e0f2fe;
-      --channel-link: #0284c7;
-    }
-    @media (prefers-color-scheme: dark) {
-      svg {
-        --bg-card: #1e2129;
-        --bg-toast: #252932;
-        --border-toast-off: #7f1d1d;
-        --border-toast-on: #14532d;
-        --bg-badge: rgba(245, 158, 11, 0.15);
-        --text-badge: #fbbf24;
-        --text-primary: #f1f5f9;
-        --text-secondary: #94a3b8;
-        --wire-color: #334155;
-        --plug-color: #cbd5e1;
-        --plug-off: #475569;
-        --monitor-screen: #0c4a6e;
-        --channel-link: #38bdf8;
-      }
+      --c-bg: #fff; --t-bg: #fff; --b-off: #fecaca; --b-on: #bbf7d0;
+      --bdg: #fef3c7; --bdg-t: #d97706; --txt1: #1e293b; --txt2: #64748b;
+      --w: #cbd5e1; --p1: #475569; --p0: #94a3b8; --mon: #e0f2fe; --lnk: #0284c7;
     }
     [data-md-color-scheme="slate"] svg {
-      --bg-card: #1e2129;
-      --bg-toast: #252932;
-      --border-toast-off: #7f1d1d;
-      --border-toast-on: #14532d;
-      --bg-badge: rgba(245, 158, 11, 0.15);
-      --text-badge: #fbbf24;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --wire-color: #334155;
-      --plug-color: #cbd5e1;
-      --plug-off: #475569;
-      --monitor-screen: #0c4a6e;
-      --channel-link: #38bdf8;
+      --c-bg: #1e2129; --t-bg: #252932; --b-off: #7f1d1d; --b-on: #14532d;
+      --bdg: rgba(245,158,11,0.15); --bdg-t: #fbbf24; --txt1: #f1f5f9; --txt2: #94a3b8;
+      --w: #334155; --p1: #cbd5e1; --p0: #475569; --mon: #0c4a6e; --lnk: #38bdf8;
     }
-    .font-main { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .badge-bg { fill: var(--bg-badge); stroke: #f59e0b; stroke-width: 1.5; }
-    .badge-text { fill: var(--text-badge); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; }
-    .card-bg { fill: var(--bg-card); stroke: #f59e0b; stroke-width: 2; }
-    .toast-bg-off { fill: var(--bg-toast); stroke: var(--border-toast-off); stroke-width: 1.5; }
-    .toast-bg-on { fill: var(--bg-toast); stroke: var(--border-toast-on); stroke-width: 1.5; }
-    .title { fill: var(--text-primary); font-size: 14px; font-weight: 700; }
-    .subtitle { fill: var(--text-secondary); font-size: 12px; }
-    .footer-text { fill: var(--text-secondary); font-size: 13px; }
-    .wire { stroke: var(--wire-color); stroke-width: 2; stroke-dasharray: 5 5; fill: none; }
-    .plug-active { fill: var(--plug-color); }
-    .plug-line-active { stroke: var(--plug-color); }
-    .plug-inactive { fill: var(--plug-off); }
-    .plug-line-inactive { stroke: var(--wire-color); }
-    .monitor-bg { fill: var(--monitor-screen); }
-    .link-text { fill: var(--channel-link); }
-    @keyframes power-on-anim {
-      0%, 20% { opacity: 1; }
-      22%, 56% { opacity: 0; }
-      58%, 100% { opacity: 1; }
-    }
-    @keyframes power-off-anim {
-      0%, 20% { opacity: 0; transform: scale(0.8); }
-      22%, 56% { opacity: 1; transform: scale(1); }
-      58%, 100% { opacity: 0; transform: scale(0.8); }
-    }
-    @keyframes packet-move {
-      0% { transform: translateX(0px); opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { transform: translateX(132px); opacity: 0; }
-    }
-    @keyframes packets-visibility {
-      0%, 20% { opacity: 1; }
-      21%, 57% { opacity: 0; }
-      59%, 100% { opacity: 1; }
-    }
-    @keyframes toast-off-anim {
-      0%, 30% { opacity: 0; transform: translate(45px, 268px); }
-      34%, 51% { opacity: 1; transform: translate(45px, 250px); }
-      55%, 100% { opacity: 0; transform: translate(45px, 260px); }
-    }
-    @keyframes toast-on-anim {
-      0%, 65% { opacity: 0; transform: translate(45px, 268px); }
-      69%, 89% { opacity: 1; transform: translate(45px, 250px); }
-      94%, 100% { opacity: 0; transform: translate(45px, 260px); }
-    }
-    .state-on { animation: power-on-anim 14s infinite ease-in-out; }
-    .state-off {
-      animation: power-off-anim 14s infinite ease-in-out;
-      transform-origin: 105px 62px;
-    }
-    .packets-group { animation: packets-visibility 14s infinite linear; }
-    .packet-1 { animation: packet-move 1.8s infinite linear; }
-    .packet-2 { animation: packet-move 1.8s infinite linear; animation-delay: 0.9s; }
-    .toast-off { animation: toast-off-anim 14s infinite cubic-bezier(0.16, 1, 0.3, 1); }
-    .toast-on { animation: toast-on-anim 14s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+    .f { font-family: system-ui, -apple-system, sans-serif; }
+    .bdg { fill: var(--bdg); stroke: #f59e0b; stroke-width: 1.5; }
+    .bdg-t { fill: var(--bdg-t); font-size: 11px; font-weight: 700; }
+    .card { fill: var(--c-bg); stroke: #f59e0b; stroke-width: 2; }
+    .t-off { fill: var(--t-bg); stroke: var(--b-off); stroke-width: 1.5; }
+    .t-on { fill: var(--t-bg); stroke: var(--b-on); stroke-width: 1.5; }
+    .t1 { fill: var(--txt1); font-size: 14px; font-weight: 700; }
+    .t2 { fill: var(--txt2); font-size: 12px; }
+    .ft { fill: var(--txt2); font-size: 13px; }
+    .w { stroke: var(--w); stroke-width: 2; stroke-dasharray: 5 5; fill: none; }
+    .p1 { fill: var(--p1); } .s1 { stroke: var(--p1); }
+    .p0 { fill: var(--p0); } .s0 { stroke: var(--w); }
+    .mon { fill: var(--mon); } .lnk { fill: var(--lnk); }
   </style>
   <g transform="translate(165, 12)">
-    <rect class="badge-bg" width="130" height="24" rx="12"/>
-    <text class="font-main badge-text" x="65" y="16" text-anchor="middle">HEARTBEAT MODE</text>
+    <rect class="bdg" width="130" height="24" rx="12"/>
+    <text class="f bdg-t" x="65" y="16" text-anchor="middle">HEARTBEAT MODE</text>
   </g>
-  <g class="state-on" transform="translate(93, 46)">
-    <path d="M12 2L7 10h4v6l5-8h-4V2z" fill="#f59e0b"/>
-    <rect class="plug-active" x="8" y="18" width="8" height="6" rx="1.5"/>
-    <line class="plug-line-active" x1="12" y1="24" x2="12" y2="32" stroke-width="2"/>
+  <g transform="translate(24, 54)">
+    <g>
+      <animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.20;0.22;0.56;0.58;1" dur="14s" repeatCount="indefinite"/>
+      <path d="M12 2L7 10h4v6l5-8h-4V2z" fill="#f59e0b"/>
+      <rect class="p1" x="8" y="18" width="8" height="6" rx="1.5"/>
+      <line class="s1" x1="12" y1="24" x2="12" y2="32" stroke-width="2"/>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.20;0.22;0.56;0.58;1" dur="14s" repeatCount="indefinite"/>
+      <path d="M7 4l10 10M17 4L7 14" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+      <rect class="p0" x="8" y="18" width="8" height="6" rx="1.5"/>
+      <line class="s0" x1="12" y1="24" x2="12" y2="32" stroke-width="2"/>
+    </g>
   </g>
-  <g class="state-off" transform="translate(93, 46)">
-    <path d="M7 4l10 10M17 4L7 14" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-    <rect class="plug-inactive" x="8" y="18" width="8" height="6" rx="1.5"/>
-    <line class="plug-line-inactive" x1="12" y1="24" x2="12" y2="32" stroke-width="2"/>
+  <path class="w" d="M 36 86 V 139 H 90"/>
+  <g>
+    <animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.20;0.21;0.57;0.59;1" dur="14s" repeatCount="indefinite"/>
+    <circle r="3.5" fill="#f59e0b">
+      <animateMotion path="M 36 86 V 139 H 90" dur="1.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.5" fill="#f59e0b">
+      <animateMotion path="M 36 86 V 139 H 90" dur="1.4s" begin="0.7s" repeatCount="indefinite"/>
+    </circle>
   </g>
-  <line class="wire" x1="165" y1="139" x2="295" y2="139"/>
-  <g class="packets-group">
-    <circle class="packet-1" cx="164" cy="139" r="4.5" fill="#f59e0b"/>
-    <circle class="packet-2" cx="164" cy="139" r="4.5" fill="#f59e0b"/>
-  </g>
-  <g transform="translate(45, 78)" filter="url(#card-shadow)">
-    <rect class="card-bg" width="120" height="122" rx="14"/>
+  <g transform="translate(90, 78)" filter="url(#sh-c)">
+    <rect class="card" width="120" height="122" rx="14"/>
     <g transform="translate(42, 18)">
       <rect x="6" y="6" width="24" height="24" rx="4" fill="#334155"/>
       <rect x="11" y="11" width="14" height="14" rx="2" fill="#f59e0b"/>
       <path d="M12 2v4M18 2v4M24 2v4M12 30v4M18 30v4M24 30v4M2 12h4M2 18h4M2 24h4M30 12h4M30 18h4M30 24h4" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
     </g>
-    <text class="font-main title" x="60" y="76" text-anchor="middle">Плата ESP</text>
-    <text class="font-main subtitle" x="60" y="96" text-anchor="middle">надсилає пінг</text>
+    <text class="f t1" x="60" y="76" text-anchor="middle">Плата ESP</text>
+    <text class="f t2" x="60" y="96" text-anchor="middle">надсилає пінг</text>
   </g>
-  <g transform="translate(295, 78)" filter="url(#card-shadow)">
-    <rect class="card-bg" width="120" height="122" rx="14"/>
+  <line class="w" x1="210" y1="139" x2="315" y2="139"/>
+  <g>
+    <animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.20;0.21;0.57;0.59;1" dur="14s" repeatCount="indefinite"/>
+    <circle cx="210" cy="139" r="4.5" fill="#0284c7">
+      <animate attributeName="cx" values="210;315" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="210" cy="139" r="4.5" fill="#0284c7">
+      <animate attributeName="cx" values="210;315" dur="1.8s" begin="0.9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" begin="0.9s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g transform="translate(315, 78)" filter="url(#sh-c)">
+    <rect class="card" width="120" height="122" rx="14"/>
     <g transform="translate(42, 18)">
-      <rect class="monitor-bg" x="4" y="5" width="28" height="20" rx="3" stroke="#0284c7" stroke-width="2"/>
+      <rect class="mon" x="4" y="5" width="28" height="20" rx="3" stroke="#0284c7" stroke-width="2"/>
       <line x1="12" y1="30" x2="24" y2="30" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
       <line x1="18" y1="25" x2="18" y2="30" stroke="#64748b" stroke-width="2.5"/>
     </g>
-    <text class="font-main title" x="60" y="76" text-anchor="middle">Сервер</text>
-    <text class="font-main subtitle" x="60" y="96" text-anchor="middle">отримує сигнал</text>
+    <text class="f t1" x="60" y="76" text-anchor="middle">Сервер</text>
+    <text class="f t2" x="60" y="96" text-anchor="middle">отримує сигнал</text>
   </g>
-  <text class="font-main footer-text" x="230" y="226" text-anchor="middle">Пристрій пінгує сервер кожні 55 секунд</text>
-  <g class="toast-off" filter="url(#toast-shadow)">
-    <rect class="toast-bg-off" width="370" height="68" rx="12"/>
+  <text class="f ft" x="230" y="236" text-anchor="middle">Пристрій пінгує сервер кожні 55 секунд</text>
+  <g opacity="0" filter="url(#sh-t)">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.30;0.34;0.51;0.55;1" dur="14s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="45,195;45,195;45,174;45,174;45,185;45,185" keyTimes="0;0.30;0.34;0.51;0.55;1" dur="14s" repeatCount="indefinite"/>
+    <rect class="t-off" width="370" height="68" rx="12"/>
     <circle cx="32" cy="34" r="14" fill="#ef4444"/>
-    <text class="font-main link-text" x="60" y="25" font-size="11.5" font-weight="600">@svitlobot_channel</text>
-    <text class="font-main subtitle" x="352" y="25" font-size="11" text-anchor="end">23:17</text>
-    <text class="font-main title" x="60" y="43" font-size="13.5">Дім — Немає світла</text>
-    <text class="font-main subtitle" x="60" y="59" font-size="11.5">Світло було: 3 год 42 хв</text>
+    <text class="f lnk" x="60" y="25" font-size="11.5" font-weight="600">@svitlobot_channel</text>
+    <text class="f t2" x="352" y="25" font-size="11" text-anchor="end">23:17</text>
+    <text class="f t1" x="60" y="43" font-size="13.5">Дім — Немає світла</text>
+    <text class="f t2" x="60" y="59" font-size="11.5">Світло було: 3 год 42 хв</text>
   </g>
-  <g class="toast-on" filter="url(#toast-shadow)">
-    <rect class="toast-bg-on" width="370" height="68" rx="12"/>
+  <g opacity="0" filter="url(#sh-t)">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.65;0.69;0.89;0.94;1" dur="14s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="45,195;45,195;45,174;45,174;45,185;45,185" keyTimes="0;0.65;0.69;0.89;0.94;1" dur="14s" repeatCount="indefinite"/>
+    <rect class="t-on" width="370" height="68" rx="12"/>
     <circle cx="32" cy="34" r="14" fill="#22c55e"/>
-    <text class="font-main link-text" x="60" y="25" font-size="11.5" font-weight="600">@svitlobot_channel</text>
-    <text class="font-main subtitle" x="352" y="25" font-size="11" text-anchor="end">01:30</text>
-    <text class="font-main title" x="60" y="43" font-size="13.5">Дім — Світло з'явилося</text>
-    <text class="font-main subtitle" x="60" y="59" font-size="11.5">Світла не було: 2 год 13 хв</text>
+    <text class="f lnk" x="60" y="25" font-size="11.5" font-weight="600">@svitlobot_channel</text>
+    <text class="f t2" x="352" y="25" font-size="11" text-anchor="end">01:30</text>
+    <text class="f t1" x="60" y="43" font-size="13.5">Дім — Світло з'явилося</text>
+    <text class="f t2" x="60" y="59" font-size="11.5">Світла не було: 2 год 13 хв</text>
   </g>
 </svg>
 </div>
