@@ -41,13 +41,13 @@ description: SvitloBot просте та зручне рішення для ін
 #### Схематичне зображення роботи
 
 <div style="max-width: 500px; margin: 1.5rem auto;">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 310" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 335" width="100%" height="100%">
   <defs>
     <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="130%">
       <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.12"/>
     </filter>
     <filter id="toast-shadow" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.22"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.18"/>
     </filter>
   </defs>
   <style>
@@ -136,14 +136,14 @@ description: SvitloBot просте та зручне рішення для ін
       59%, 100% { opacity: 1; }
     }
     @keyframes toast-off-anim {
-      0%, 30% { opacity: 0; transform: translateY(18px); }
-      34%, 51% { opacity: 1; transform: translateY(0px); }
-      55%, 100% { opacity: 0; transform: translateY(10px); }
+      0%, 30% { opacity: 0; transform: translate(45px, 268px); }
+      34%, 51% { opacity: 1; transform: translate(45px, 250px); }
+      55%, 100% { opacity: 0; transform: translate(45px, 260px); }
     }
     @keyframes toast-on-anim {
-      0%, 65% { opacity: 0; transform: translateY(18px); }
-      69%, 89% { opacity: 1; transform: translateY(0px); }
-      94%, 100% { opacity: 0; transform: translateY(10px); }
+      0%, 65% { opacity: 0; transform: translate(45px, 268px); }
+      69%, 89% { opacity: 1; transform: translate(45px, 250px); }
+      94%, 100% { opacity: 0; transform: translate(45px, 260px); }
     }
     .state-on { animation: power-on-anim 14s infinite ease-in-out; }
     .state-off {
@@ -195,20 +195,20 @@ description: SvitloBot просте та зручне рішення для ін
     <text class="font-main title" x="60" y="76" text-anchor="middle">Сервер</text>
     <text class="font-main subtitle" x="60" y="96" text-anchor="middle">отримує сигнал</text>
   </g>
-  <text class="font-main footer-text" x="230" y="288" text-anchor="middle">Пристрій пінгує сервер кожні 55 секунд</text>
-  <g class="toast-off" transform="translate(35, 192)" filter="url(#toast-shadow)">
-    <rect class="toast-bg-off" width="390" height="68" rx="12"/>
+  <text class="font-main footer-text" x="230" y="226" text-anchor="middle">Пристрій пінгує сервер кожні 55 секунд</text>
+  <g class="toast-off" filter="url(#toast-shadow)">
+    <rect class="toast-bg-off" width="370" height="68" rx="12"/>
     <circle cx="32" cy="34" r="14" fill="#ef4444"/>
     <text class="font-main link-text" x="60" y="25" font-size="11.5" font-weight="600">@svitlobot_channel</text>
-    <text class="font-main subtitle" x="372" y="25" font-size="11" text-anchor="end">23:17</text>
+    <text class="font-main subtitle" x="352" y="25" font-size="11" text-anchor="end">23:17</text>
     <text class="font-main title" x="60" y="43" font-size="13.5">Дім — Немає світла</text>
     <text class="font-main subtitle" x="60" y="59" font-size="11.5">Світло було: 3 год 42 хв</text>
   </g>
-  <g class="toast-on" transform="translate(35, 192)" filter="url(#toast-shadow)">
-    <rect class="toast-bg-on" width="390" height="68" rx="12"/>
+  <g class="toast-on" filter="url(#toast-shadow)">
+    <rect class="toast-bg-on" width="370" height="68" rx="12"/>
     <circle cx="32" cy="34" r="14" fill="#22c55e"/>
     <text class="font-main link-text" x="60" y="25" font-size="11.5" font-weight="600">@svitlobot_channel</text>
-    <text class="font-main subtitle" x="372" y="25" font-size="11" text-anchor="end">01:30</text>
+    <text class="font-main subtitle" x="352" y="25" font-size="11" text-anchor="end">01:30</text>
     <text class="font-main title" x="60" y="43" font-size="13.5">Дім — Світло з'явилося</text>
     <text class="font-main subtitle" x="60" y="59" font-size="11.5">Світла не було: 2 год 13 хв</text>
   </g>
