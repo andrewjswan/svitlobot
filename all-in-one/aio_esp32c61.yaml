@@ -22,4 +22,5 @@ packages:
       - packages/sub_devices_all_in_one.yaml
       - packages/esp32.yaml
       - packages/http_ota.yaml
-    refresh: 1s
+    ref: main
+    refresh: always
