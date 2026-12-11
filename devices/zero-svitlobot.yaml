@@ -7,19 +7,11 @@ substitutions:
 dashboard_import:
   package_import_url: github://andrewjswan/svitlobot/devices/zero-svitlobot.yaml@main
 
-esp32:
-  variant: esp32s3
-  framework:
-    type: esp-idf
-
 packages:
   remote_package:
     url: https://github.com/andrewjswan/svitlobot
     files:
-      - packages/common.yaml
-      - packages/svitlobot.yaml
-      - packages/esp32.yaml
-      - packages/http_ota.yaml
+      - svitlobot/svitlobot_esp32s3.yaml
     refresh: 1s
 
 script:
