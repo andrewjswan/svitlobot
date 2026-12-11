@@ -12,7 +12,8 @@ packages:
     url: https://github.com/andrewjswan/svitlobot
     files:
       - svitlobot/svitlobot_esp32s3.yaml
-    refresh: 1s
+    ref: main
+    refresh: always
 
 script:
   - id: !extend before_svitlobot_request

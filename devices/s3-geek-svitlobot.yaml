@@ -20,7 +20,8 @@ packages:
       - packages/svitlobot.yaml
       - packages/esp32.yaml
       - packages/http_ota.yaml
-    refresh: 1s
+    ref: main
+    refresh: always
 
 time:
   - platform: sntp
