@@ -19,8 +19,6 @@ packages:
   remote_package:
     url: https://github.com/andrewjswan/svitlobot
     files:
-      - packages/common.yaml
-      - packages/svitlobot.yaml
-      - packages/esp32.yaml
-      - packages/http_ota.yaml
-    refresh: 1s
+      - svitlobot/svitlobot_esp32c3.yaml
+    ref: main
+    refresh: always
