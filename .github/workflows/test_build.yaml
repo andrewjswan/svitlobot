@@ -49,7 +49,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v7
       - name: Build firmware
-        uses: esphome/build-action@v7
+        uses: esphome/build-action@v8.2.0
         id: esphome-build
         with:
           yaml-file: tests/${{ matrix.config-file }}
@@ -69,7 +69,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v7
       - name: Build firmware
-        uses: esphome/build-action@v7
+        uses: esphome/build-action@v8.2.0
         id: esphome-build
         with:
           yaml-file: tests/${{ matrix.config-file }}
