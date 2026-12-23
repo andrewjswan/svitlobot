@@ -1,5 +1,36 @@
 # Changelog
 
+## [v3.5.69](https://github.com/andrewjswan/svitlobot/compare/v3.5.67...v3.5.69) - 2026-12-23
+
+### What's Changed
+
+### 🚀 Features
+
+- Bump version to `3.5.69` @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/229)
+- ci: Migrate `release-drafter` configuration to v8 syntax @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/228)
+- Add ESP32-C2, ESP32-C5, ESP32-C61, ESP32-S31 support @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/222)
+
+### 📱 Devices
+
+- Pin `remote_package` `ref` to `main` and use `refresh: always` @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/226)
+- Devices: Using a single package for ESP32-S3 Zero @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/224)
+- Devices: Using a single package for ESP32-C3 8.5dB @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/225)
+
+### 🧰 Maintenance
+
+- ESP: Bump release-drafter/release-drafter from 7 to 8 [@dependabot\[bot\]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/227)
+- Documentation update @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/223)
+- Add `Services` and `Home Assistant` integrations @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/221)
+- Change `SvitloBoard` URL @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/220)
+
+### 🤝 Support
+
+If you like the project, you can support it with a star ⭐ on GitHub.
+
+### ✨ Changelog
+
+**Full Changelog**: https://github.com/andrewjswan/svitlobot/compare/v3.5.67...v3.5.69
+
 ## [v3.5.67](https://github.com/andrewjswan/svitlobot/compare/v3.5.65...v3.5.67) - 2026-11-24
 
 ### What's Changed
@@ -126,9 +157,9 @@ If you like the project, you can support it with a star ⭐ on GitHub.
 ### 🧰 Maintenance
 
 - Bump version to `3.5.59` | ESPHome `2026.10.1` @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/190)
-- ESP: Bump github/issue-labeler from 3.4 to 3.5 @[dependabot[bot]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/189)
-- ESP: Bump actions/setup-python from 6 to 7 @[dependabot[bot]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/188)
-- ESP: Bump actions/checkout from 6 to 7 @[dependabot[bot]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/187)
+- ESP: Bump github/issue-labeler from 3.4 to 3.5 @[dependabot\[bot\]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/189)
+- ESP: Bump actions/setup-python from 6 to 7 @[dependabot\[bot\]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/188)
+- ESP: Bump actions/checkout from 6 to 7 @[dependabot\[bot\]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/187)
 
 ### 🤝 Support
 
@@ -153,8 +184,8 @@ If you like the project, you can support it with a star ⭐ on GitHub.
 ### 🧰 Maintenance
 
 - Bump version to `3.5.57` | ESPHome `2026.5.1` @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/185)
-- ESP: Bump strumwolf/delete-deployment-environment from 3 to 4 @[dependabot[bot]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/184)
-- ESP: Bump actions/upload-pages-artifact from 4 to 5 @[dependabot[bot]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/182)
+- ESP: Bump strumwolf/delete-deployment-environment from 3 to 4 @[dependabot\[bot\]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/184)
+- ESP: Bump actions/upload-pages-artifact from 4 to 5 @[dependabot\[bot\]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/182)
 
 ### 🤝 Support
 
@@ -185,7 +216,7 @@ If you like the project, you can support it with a star ⭐ on GitHub.
 
 - Bump version to `3.5.55` | ESPHome `2026.4.0` @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/180)
 - ESPHome `2026.4` | Standardization of conditions for attachable packages @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/177)
-- ESP: Bump softprops/action-gh-release from 2 to 3 @[dependabot[bot]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/178)
+- ESP: Bump softprops/action-gh-release from 2 to 3 @[dependabot\[bot\]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/178)
 
 ### 🤝 Support
 
@@ -219,8 +250,8 @@ If you like the project, you can support it with a star ⭐ on GitHub.
 
 ### 🧰 Maintenance
 
-- ESP: Bump actions/deploy-pages from 4 to 5 @[dependabot[bot]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/173)
-- ESP: Bump actions/configure-pages from 5 to 6 @[dependabot[bot]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/174)
+- ESP: Bump actions/deploy-pages from 4 to 5 @[dependabot\[bot\]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/173)
+- ESP: Bump actions/configure-pages from 5 to 6 @[dependabot\[bot\]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/174)
 - Add `ESPNow` `Heartbeat` package @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/165)
 - Add `Adopt` Link to Documentation @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/170)
 - Add ESPHome `Adopt` documentation @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/166)
@@ -244,8 +275,8 @@ If you like the project, you can support it with a star ⭐ on GitHub.
 
 ### 🧰 Maintenance
 
-- ESP: Bump release-drafter/release-drafter from 6 to 7 @[dependabot[bot]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/157)
-- ESP: Bump geekyeggo/delete-artifact from 5 to 6 @[dependabot[bot]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/158)
+- ESP: Bump release-drafter/release-drafter from 6 to 7 @[dependabot\[bot\]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/157)
+- ESP: Bump geekyeggo/delete-artifact from 5 to 6 @[dependabot\[bot\]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/158)
 - Cosmetic: Documentation  @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/156)
 - Update `social` cards background @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/154)
 
@@ -307,8 +338,8 @@ If you like the project, you can support it with a star ⭐ on GitHub.
 
 ### 🧰 Maintenance
 
-- ESP: Bump actions/download-artifact from 7 to 8 @[dependabot[bot]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/143)
-- ESP: Bump actions/upload-artifact from 6 to 7 @[dependabot[bot]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/142)
+- ESP: Bump actions/download-artifact from 7 to 8 @[dependabot\[bot\]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/143)
+- ESP: Bump actions/upload-artifact from 6 to 7 @[dependabot\[bot\]](https://github.com/apps/dependabot) (https://github.com/andrewjswan/svitlobot/pull/142)
 - Add `social` cards to documentation @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/141)
 - Screenshots update @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/140)
 
@@ -536,9 +567,9 @@ Online updates may not work, so it is better to flash the device to the current 
 
 ### Dependencies
 
-* ESP: Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/andrewjswan/svitlobot/pull/33
-* ESP: Bump actions/download-artifact from 6 to 7 by @dependabot[bot] in https://github.com/andrewjswan/svitlobot/pull/34
-* ESP: Bump actions/upload-artifact from 5 to 6 by @dependabot[bot] in https://github.com/andrewjswan/svitlobot/pull/35
+* ESP: Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/andrewjswan/svitlobot/pull/33
+* ESP: Bump actions/download-artifact from 6 to 7 by @dependabot\[bot\] in https://github.com/andrewjswan/svitlobot/pull/34
+* ESP: Bump actions/upload-artifact from 5 to 6 by @dependabot\[bot\] in https://github.com/andrewjswan/svitlobot/pull/35
 * Add `permissions` for validate workflow @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/36)
 * Create .pre-commit-config.yaml @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/41)
 
@@ -563,11 +594,11 @@ Online updates may not work, so it is better to flash the device to the current 
 
 ### Dependencies
 
-* ESP: Bump actions/download-artifact from 4 to 5 by @dependabot[bot] in https://github.com/andrewjswan/svitlobot/pull/20
-* ESP: Bump actions/checkout from 4 to 5 by @dependabot[bot] in https://github.com/andrewjswan/svitlobot/pull/21
-* ESP: Bump actions/upload-pages-artifact from 3 to 4 by @dependabot[bot] in https://github.com/andrewjswan/svitlobot/pull/22
-* ESP: Bump actions/upload-artifact from 4 to 5 by @dependabot[bot] in https://github.com/andrewjswan/svitlobot/pull/26
-* ESP: Bump actions/download-artifact from 5 to 6 by @dependabot[bot] in https://github.com/andrewjswan/svitlobot/pull/25
+* ESP: Bump actions/download-artifact from 4 to 5 by @dependabot\[bot\] in https://github.com/andrewjswan/svitlobot/pull/20
+* ESP: Bump actions/checkout from 4 to 5 by @dependabot\[bot\] in https://github.com/andrewjswan/svitlobot/pull/21
+* ESP: Bump actions/upload-pages-artifact from 3 to 4 by @dependabot\[bot\] in https://github.com/andrewjswan/svitlobot/pull/22
+* ESP: Bump actions/upload-artifact from 4 to 5 by @dependabot\[bot\] in https://github.com/andrewjswan/svitlobot/pull/26
+* ESP: Bump actions/download-artifact from 5 to 6 by @dependabot\[bot\] in https://github.com/andrewjswan/svitlobot/pull/25
 
 **Full Changelog**: https://github.com/andrewjswan/svitlobot/compare/v3.5.21...v3.5.25
 
@@ -577,8 +608,8 @@ Online updates may not work, so it is better to flash the device to the current 
 
 * SvitloBot version bump to 2025.7.1 @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/18)
 * Fix dashboard import url for Svitlobot @andrewjswan (https://github.com/andrewjswan/svitlobot/pull/14)
-* ESP: Bump esphome/build-action from 4 to 6 by @dependabot[bot] in https://github.com/andrewjswan/svitlobot/pull/15
-* ESP: Bump esphome/build-action from 6 to 7 by @dependabot[bot] in https://github.com/andrewjswan/svitlobot/pull/16
+* ESP: Bump esphome/build-action from 4 to 6 by @dependabot\[bot\] in https://github.com/andrewjswan/svitlobot/pull/15
+* ESP: Bump esphome/build-action from 6 to 7 by @dependabot\[bot\] in https://github.com/andrewjswan/svitlobot/pull/16
 * Switch to: `friendly_name: "${friendly_name}"`
 
 **Full Changelog**: https://github.com/andrewjswan/svitlobot/compare/v3.5.19...v3.5.21
