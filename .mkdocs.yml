@@ -31,7 +31,7 @@ theme:
     - navigation.top
     - navigation.instant
     - navigation.instant.prefetch
-    - navigation.instant.preview
+    # - navigation.instant.preview
     - navigation.instant.progress
     - search.suggest
     - search.hightlight
