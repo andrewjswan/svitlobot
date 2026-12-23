@@ -81,6 +81,7 @@ jobs:
           sed -i "/url:/d" svitlobot_debug/$configfile
           sed -i "/files:/d" svitlobot_debug/$configfile
           sed -i "/refresh:/d" svitlobot_debug/$configfile
+          sed -i "/ref:/d" svitlobot_debug/$configfile
           sed -i 's/      - packages\//  - !include ..\/packages\//g' svitlobot_debug/$configfile
 
           sed -i 's/name: "svitlobot"/name: "svitlobot-debug"/g' svitlobot_debug/$configfile
@@ -189,6 +190,7 @@ jobs:
           sed -i "/url:/d" svitlobot_dev/$configfile
           sed -i "/files:/d" svitlobot_dev/$configfile
           sed -i "/refresh:/d" svitlobot_dev/$configfile
+          sed -i "/ref:/d" svitlobot_debug/$configfile
           sed -i 's/      - packages\//  - !include ..\/packages\//g' svitlobot_dev/$configfile
 
           sed -i 's/name: "svitlobot"/name: "svitlobot-dev"/g' svitlobot_dev/$configfile
