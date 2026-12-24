@@ -21,6 +21,9 @@
     * [Набір корисних сервісів та ботів](https://mustbe.pp.ua/svitlo/)
     * [Простий монітор електроенергії](https://lights-monitor.spatki.xyz/)
 
+!!! info "Графіки"
+    * [Графіки відключень електроенергії (iCal)](https://andrewjswan.github.io/dtek-blackout-schedule-calendars/)
+
 !!! info "Home Assistant"
     * [Svitlo Yeah!](https://github.com/ALERTua/ha-svitlo-yeah)
     * [Svitlo Live](https://github.com/chaichuk/svitlo_live)
